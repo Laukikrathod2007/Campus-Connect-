@@ -8,47 +8,71 @@ class ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final user = FirebaseAuth.instance.currentUser;
+
     return Scaffold(
-      appBar: AppBar(title: const Text('Profile')),
+      appBar: AppBar(
+        title: const Text(
+          'Profile',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
+      ),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            const CircleAvatar(
+            // Avatar
+            CircleAvatar(
               radius: 50,
-              backgroundImage: NetworkImage('https://i.pravatar.cc/150'),
+              backgroundImage: NetworkImage(
+                user?.photoURL ?? 'https://i.pravatar.cc/150',
+              ),
             ),
+
             const SizedBox(height: 12),
-            const Text(
-              'John Doe',
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+
+            // Name
+            Text(
+              user?.displayName ?? 'Campus User',
+              style: const TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+              ),
             ),
+
+            // Role
             Text(
               currentUserRole == UserRole.coordinator
                   ? 'Coordinator'
                   : 'Student',
               style: const TextStyle(color: Colors.grey),
             ),
-            const SizedBox(height: 24),
 
+            const SizedBox(height: 32),
+
+            // Settings
             ListTile(
               leading: const Icon(Icons.settings),
               title: const Text('Settings'),
+              trailing: const Icon(Icons.arrow_forward_ios, size: 16),
               onTap: () {
-                // Navigate to settings screen if you have one
+                // Future settings screen
               },
             ),
+
+            const Divider(),
+
+            // Logout
             ListTile(
-              leading: const Icon(Icons.logout),
+              leading: const Icon(Icons.logout, color: Colors.red),
               title: const Text('Logout'),
               onTap: () async {
-                // Sign out from Firebase Auth
                 await FirebaseAuth.instance.signOut();
 
-                // Navigate back to LoginScreen
-                Navigator.pushReplacement(
+                Navigator.pushAndRemoveUntil(
                   context,
                   MaterialPageRoute(builder: (_) => const LoginScreen()),
+                  (route) => false,
                 );
               },
             ),

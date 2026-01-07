@@ -22,14 +22,14 @@ class _SplashScreenState extends State<SplashScreen> {
 
     User? user = FirebaseAuth.instance.currentUser;
 
+    if (!mounted) return; // prevents context error
+
     if (user != null) {
-      // User is logged in → go to BottomNav
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (_) => const BottomNav()),
       );
     } else {
-      // User is not logged in → go to LoginScreen
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (_) => const LoginScreen()),
